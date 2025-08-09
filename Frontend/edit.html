@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <script src="app.js"></script>
+    
+    <title>Gestor de contraseñas</title>
+</head>
+<body style="background-color: rgb(179, 179, 230)">
+    
+    <div id="main" class="container">
+        <div id="marco" class="container my-5 text-center">
+            <h1>Gestor de contraseñas - Editar</h1>
+
+            <form id="edit-form">
+                <div class="form-group">
+                    <label for="plataforma">Plataforma: </label>
+                    <input type="text" class="form-control" name="plataforma" id="plataforma" placeholder="plataforma">
+                </div>
+                <div class="form-group">
+                    <label for="usuario">Usuario: </label>
+                    <input type="text" class="form-control" name="usuario" id="usuario" placeholder="usuario">
+                </div>
+                <div class="form-group">
+                    <label for="clave">Clave: </label>
+                    <input type="text" class="form-control" name="clave" id="clave" placeholder="clave">
+                </div>
+                <div class="tarjeta">
+                    <button type="submit" class="btn btn-info" id="guardar-btn">
+                        <img src="Imagenes/guardar.png" height="30" width="30"> Guardar
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="location.href = 'index.html'">
+                        <img src="Imagenes/atras.jfif" height="30" width="30"> Regresar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+    // Obtener el id de la URL (parámetro 'variable')
+    function getIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('variable');
+    }
+
+    // Cargar los datos actuales al formulario y asignar evento submit
+    window.onload = function() {
+        const id = getIdFromUrl();
+        if (id) {
+            consulta_individual(id); // Esta función está en app.js
+        }
+        document.getElementById('edit-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (id) {
+                modificar(id); // Esta función está en app.js
+            }
+        });
+    };
+    </script>
+</body>
+</html>

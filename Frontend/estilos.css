@@ -1,0 +1,45 @@
+
+body {
+    font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1 {
+  color: #f60b0b;
+}
+
+#baul-list div {
+  background: #ff03ab;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+#main {
+    margin: 0 auto;
+    padding: 10px;
+}
+
+
+
+.table {
+    background-color: rgb(247, 249, 252) !important;
+    --bs-table-border-color: transparent;
+}
+
+.table td, .table th {
+    background-color: rgb(247, 249, 252) !important;
+}
+
+
+.tarjeta {
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+label {
+    font-weight: bold;
+    padding: 5px;
+}
+
